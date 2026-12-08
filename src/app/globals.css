@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #FAF6F0;
+  --bg-champagne: #F3ECE1;
+  --bg-sandstone: #EFE5D5;
+  --royal-maroon: #4A0E1C;
+  --royal-maroon-deep: #340813;
+  --royal-maroon-rich: #5C1424;
+  --antique-gold: #C59B27;
+  --rose-gold: #D4AF37;
+  --burnished-gold: #B8860B;
+  --gold-soft: #E8D59B;
+  --ink-espresso: #2C1810;
+  --ink-charcoal: #23120B;
+  --ink-taupe: #66554C;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-champagne: var(--bg-champagne);
+  --color-sandstone: var(--bg-sandstone);
+  --color-royal-maroon: var(--royal-maroon);
+  --color-maroon-deep: var(--royal-maroon-deep);
+  --color-gold-antique: var(--antique-gold);
+  --color-gold-shimmer: var(--rose-gold);
+  --color-espresso: var(--ink-espresso);
+  --color-taupe: var(--ink-taupe);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF6F0;
+  color: #2C1810;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FAF6F0;
+  color: #2C1810;
+  font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Double-hairline luxury gold frame */
+.royal-double-border {
+  border: 1px solid rgba(197, 155, 39, 0.42);
+  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(197, 155, 39, 0.22);
+}
+
+/* Subtle gold shimmer gradient text */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #B8860B 0%, #DFC066 45%, #C59B27 70%, #F3DE9D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft Arch Clip Path inspired by Mughal Jharokha */
+.arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+/* Gold shimmer sheen on hover */
+@keyframes royal-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 250, 232, 0.42),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  transition: none;
+}
+
+.btn-gold-shimmer:hover::after {
+  animation: royal-shimmer 0.85s ease-out forwards;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3ECE1;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 155, 39, 0.55);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C59B27;
 }
